@@ -1,0 +1,67 @@
+﻿# Entornos y secretos
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+
+# Claves privadas y certificados
+*.pem
+*.key
+*.p12
+*.pfx
+*.der
+*.csr
+id_rsa*
+id_ed25519*
+id_dsa*
+
+# Credenciales de herramientas / CLI
+.aws/
+.ssh/
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+
+# Credenciales y tokens
+credentials.json
+service-account*.json
+secrets.json
+token*.txt
+
+# Bases de datos, dumps y logs
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.log
+logs/
+
+# Copias de seguridad
+*.bak
+*.backup
+*.old
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Cobertura / build
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
