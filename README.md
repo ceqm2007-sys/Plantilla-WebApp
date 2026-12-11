@@ -21,6 +21,8 @@ ejecutado). Donde no existe evidencia se indica **No definido** o **No aplica**.
 10. [Operación, seguridad, privacidad, respaldo y recuperación](#10-operación-seguridad-privacidad-respaldo-y-recuperación)
 11. [Soporte técnico y procedimiento de reporte](#11-soporte-técnico-y-procedimiento-de-reporte)
 12. [Versión, fecha de actualización e historial de cambios](#12-versión-fecha-de-actualización-e-historial-de-cambios)
+- [Modelo estándar para futuros proyectos](#13-modelo-estándar-para-futuros-proyectos)
+- [Cierre y entrega final](#14-cierre-y-entrega-final)
 - [Anexo A. Evidencias de verificación](#anexo-a-evidencias-de-verificación)
 - [Anexo B. Documentos relacionados](#anexo-b-documentos-relacionados)
 
@@ -34,9 +36,9 @@ ejecutado). Donde no existe evidencia se indica **No definido** o **No aplica**.
 | Código del documento | `DOC-TEC-PLANTILLA-WEBAPP-001` | Convención `docs/PLANTILLA-DOCUMENTACION-TECNICA.md:355` |
 | Nombre del proyecto | `plantilla-webapp` | `pyproject.toml:6` |
 | Versión del software | `0.1.0` | `pyproject.toml:7` |
-| Versión del documento | `1.0.0` | Este archivo |
+| Versión del documento | `1.2.0` | Este archivo |
 | Fecha de emisión | `2026-12-01` | Este archivo |
-| Última actualización | `2026-12-01` | Este archivo |
+| Última actualización | `2026-12-10` | Este archivo |
 | Estado del documento | Borrador | Pruebas no ejecutadas y repositorio sin commits (ver §8 y Anexo A) |
 | Responsable técnico | `ceqm2007-sys` (declarado en el estándar); contacto directo **No definido** | `docs/PLANTILLA-DOCUMENTACION-TECNICA.md:371` |
 | Canal de contacto | **No definido** (el repositorio no tiene remoto configurado) | `git remote -v` sin salida |
@@ -568,7 +570,7 @@ Archivos relacionados:
 
 | Elemento | Versión | Fecha |
 | --- | --- | --- |
-| Documento | `1.0.0` | `2026-12-01` |
+| Documento | `1.2.0` | `2026-12-10` |
 | Software | `0.1.0` | `pyproject.toml:7` |
 | Estándar aplicado | `1.0.0` (`STD-DOC-TEC-001`) | `docs/PLANTILLA-DOCUMENTACION-TECNICA.md:8` |
 
@@ -576,6 +578,8 @@ Archivos relacionados:
 
 | Fecha | Versión | Autor | Descripción |
 | --- | --- | --- | --- |
+| `2026-12-10` | `1.2.0` | `ceqm2007-sys` | Se añadió la sección 14 de cierre y entrega final: datos de entrega, checklist, pendientes bloqueantes y acta reutilizable. |
+| `2026-12-03` | `1.1.0` | `ceqm2007-sys` | Se añadió el modelo estándar de inicialización y documentación para futuros proyectos. |
 | `2026-12-01` | `1.0.0` | `ceqm2007-sys` | Emisión inicial del documento aplicado con las 12 secciones, índice, diagramas Mermaid y evidencias de código y entorno. |
 
 ### 12.3 Política de actualización
@@ -583,10 +587,206 @@ Archivos relacionados:
 - Todo cambio en código, dependencias, configuración o despliegue obliga a revisar las
   secciones 6, 7, 8, 9 y 12.
 - Cambio **mayor**: reestructuración de secciones o cambio de alcance.
-- Cambio **menor**: nueva funcionalidad, endpoint, integración o riesgo.
+- Cambio **menor**: nueva sección, funcionalidad, endpoint, integración o riesgo.
 - **Parche**: correcciones de redacción o actualización de evidencias.
 - El documento se considera vigente mientras no cambie `pyproject.toml:7` ni la estructura
   de `app/`.
+
+---
+
+## 13. Modelo estándar para futuros proyectos
+
+Los nuevos proyectos creados a partir de esta plantilla deben conservar una estructura
+predecible y completar la documentación antes de considerarse listos para entrega.
+
+### 13.1 Estructura base obligatoria
+
+```text
+<nombre-proyecto>/
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── routes/
+│   ├── static/
+│   └── templates/
+├── tests/
+│   ├── conftest.py
+│   └── test_*.py
+├── docs/
+│   ├── DOCUMENTACION-TECNICA.md
+│   ├── PLANTILLA-DOCUMENTACION-TECNICA.md
+│   └── comandos.md
+├── .env.example
+├── .gitignore
+├── pyproject.toml
+├── requirements.txt
+├── run.py
+└── README.md
+```
+
+Adaptar las rutas a la tecnología seleccionada únicamente cuando exista una razón técnica
+verificable. Si se utiliza otra arquitectura o framework, documentar la decisión y conservar
+la separación entre configuración, código de aplicación, pruebas y documentación.
+
+### 13.2 Flujo de creación
+
+| Paso | Acción requerida | Resultado verificable |
+| --- | --- | --- |
+| 1 | Copiar o usar esta plantilla | Repositorio con la estructura base |
+| 2 | Reemplazar nombre, descripción y metadatos | Nombre y versión actualizados en `pyproject.toml` |
+| 3 | Crear y activar el entorno virtual | `.venv/` disponible y excluido por `.gitignore` |
+| 4 | Instalar dependencias y ejecutar las pruebas iniciales | `pytest` finaliza sin errores |
+| 5 | Ejecutar lint y revisión de formato | `ruff check .` y `ruff format --check .` finalizan sin errores |
+| 6 | Configurar `.env` desde `.env.example` | Variables locales definidas sin secretos versionados |
+| 7 | Implementar la funcionalidad sobre `app/` | Rutas y módulos separados por responsabilidad |
+| 8 | Añadir pruebas para comportamiento nuevo | Cada cambio relevante tiene una prueba reproducible |
+| 9 | Actualizar documentación técnica | Las 12 secciones reflejan el estado real del proyecto |
+| 10 | Registrar el primer commit y configurar el remoto | Cambios respaldados y trazables |
+
+### 13.3 Archivos mínimos de configuración
+
+| Archivo | Regla |
+| --- | --- |
+| `pyproject.toml` | Definir metadatos, Python mínimo y dependencias de ejecución y desarrollo |
+| `requirements.txt` | Mantenerlo sincronizado con las dependencias reales del proyecto |
+| `.env.example` | Conservar únicamente nombres de variables y valores ficticios |
+| `.gitignore` | Excluir `.env`, entornos virtuales, cachés, cobertura y artefactos de build |
+| `README.md` | Aplicar el estándar técnico y describir instalación, ejecución y estado real |
+| `tests/` | Cubrir rutas públicas y casos críticos; la suite debe ser ejecutable desde una instalación limpia |
+
+### 13.4 Convenciones de documentación
+
+- Usar el estándar [`STD-DOC-TEC-001`](docs/PLANTILLA-DOCUMENTACION-TECNICA.md).
+- Mantener las 12 secciones técnicas obligatorias, incluso cuando una sección no aplique.
+- Sustentar datos con ruta y línea de código o con la salida exacta de un comando.
+- Escribir `No definido` o `No aplica` cuando no exista evidencia; nunca inventar datos.
+- No versionar secretos, credenciales, cookies, tokens ni cadenas de conexión reales.
+- Actualizar versiones, fechas y historial cuando cambien el código, las dependencias,
+  la configuración o el despliegue.
+
+### 13.5 Criterio de aceptación para un proyecto nuevo
+
+Un proyecto basado en esta plantilla se considera preparado únicamente cuando:
+
+- las dependencias se instalan desde una configuración reproducible;
+- el entorno local arranca con el procedimiento documentado;
+- las pruebas pasan y el lint no reporta errores;
+- existe `.env.example` y ningún secreto está versionado;
+- el README refleja la arquitectura, el alcance y las brechas reales;
+- la documentación técnica tiene evidencia verificable;
+- el repositorio tiene commits y un remoto definido cuando corresponda;
+- las acciones pendientes críticas o altas están identificadas y tienen responsable;
+- el cierre y la entrega se registran con el formato de la sección 14 al dar por terminado el
+  proyecto.
+
+---
+
+## 14. Cierre y entrega final
+
+Esta sección establece el formato estándar para cerrar y entregar un proyecto basado en la
+plantilla. Se aplica **al finalizar** el trabajo, después de las secciones 1–13, y deja un
+registro verificable de la entrega (versión, commit, responsable, checklist y aceptación).
+En el estado actual del repositorio la entrega **no está lista**: el formato se documenta y
+los campos de estado real se completan con la evidencia disponible (§8, §12 y Anexo A).
+
+### 14.1 Momento de aplicación y alcance
+
+| Aspecto | Regla | Evidencia |
+| --- | --- | --- |
+| Cuándo se aplica | Tras instalar dependencias, ejecutar pruebas y lint, y registrar commits y remoto | §13.2, pasos 4, 5 y 10 |
+| Transición de estado | De **Borrador** a **Línea base** solo cuando el checklist de 14.3 esté completo | §1, §12.1 |
+| Responsable de la entrega | `ceqm2007-sys` (declarado en el estándar); nombre y contacto reales **No definido** | `docs/PLANTILLA-DOCUMENTACION-TECNICA.md:371` |
+| Destinatario | Equipo o cliente que recibe el proyecto; **No definido** en el repositorio | `git remote -v` sin salida (Anexo A, #8) |
+| Canal de notificación | **No definido**: sin remoto ni sistema de Issues configurado | §11.1 |
+
+### 14.2 Datos de la entrega
+
+| Campo | Valor real | Evidencia |
+| --- | --- | --- |
+| Nombre del proyecto | `plantilla-webapp` | `pyproject.toml:6` |
+| Versión del software entregado | `0.1.0` | `pyproject.toml:7` |
+| Versión del documento de entrega | `1.2.0` | §12.1 |
+| Fecha de cierre | **No definida**: el proyecto continúa en estado Borrador | §1 |
+| Commit / tag de entrega | **No existe**: la rama `main` no tiene commits | `git log` (Anexo A, #7) |
+| Repositorio remoto | **No definido** | `git remote -v` (Anexo A, #8) |
+| Entorno de entrega | **No aplica**: no existe despliegue | §8.6, §10.1 |
+| Resultado de la entrega | **Condicionada**: hay pendientes de prioridad alta (§14.4) | §10.6 |
+
+### 14.3 Checklist de cierre
+
+Los criterios proceden de la aceptación de un proyecto nuevo (§13.5) y del checklist del
+estándar (`docs/PLANTILLA-DOCUMENTACION-TECNICA.md:333-345`). Estado válido: `Cumplido`,
+`Parcial`, `Pendiente` o `No aplica` con justificación.
+
+| # | Criterio | Estado actual | Evidencia |
+| --- | --- | --- | --- |
+| 1 | Dependencias instaladas desde configuración reproducible (con lockfile) | **Pendiente**: `.venv/` solo tiene `pip` y `setuptools`; no hay lockfile | Anexo A, #3; §6.4 |
+| 2 | Entorno local arranca con el procedimiento documentado | **Parcial**: procedimiento documentado, arranque no verificado | §8.2-8.3; §7.4 |
+| 3 | `pytest` finaliza en verde | **Pendiente**: `No module named pytest` | Anexo A, #4 |
+| 4 | `ruff check .` y `ruff format --check .` sin errores | **Pendiente**: herramienta no instalada | §6.2, §8.5 |
+| 5 | `.env.example` sin secretos reales versionados | **Cumplido** | `.env.example:1-5`; §7.5 |
+| 6 | README y documentación técnica con evidencia verificable | **Cumplido** | §1-§13, Anexo A |
+| 7 | Diagramas Mermaid y estructura real coinciden con el código | **Cumplido** | §4, §5 |
+| 8 | Primer commit registrado y remoto definido | **Pendiente**: sin commits ni remoto | Anexo A, #7-#8 |
+| 9 | Despliegue, operación y métricas acordados | **No aplica** por ahora: plantilla sin servicio desplegado | §8.6, §10.1 |
+| 10 | Riesgos y pendientes críticos/altos con responsable y fecha | **Parcial**: priorizados en §10.6, sin responsable asignado | §10.6, §14.4 |
+
+**Resultado del checklist:** no apto para entrega como línea base; aplica entrega
+**Condicionada** mientras persistan los criterios 1, 3, 4 y 8 en `Pendiente`.
+
+### 14.4 Pendientes que bloquean el cierre
+
+| Prioridad | Pendiente | Origen | Responsable | Fecha objetivo |
+| --- | --- | --- | --- | --- |
+| Alta | Definir `SECRET_KEY` robusta y eliminar el valor por defecto en producción | §10.6-1 | **No asignado** | **No definida** |
+| Alta | Registrar el primer commit y configurar el remoto | §10.6-2; checklist 8 | **No asignado** | **No definida** |
+| Media | Corregir la selección de configuración en `run.py:6` | §10.6-3; §7.4 | **No asignado** | **No definida** |
+| Media | Añadir lockfile, pipeline CI y despliegue con servidor de producción | §10.6-4; checklist 1 y 4 | **No asignado** | **No definida** |
+| Baja | Cabeceras de seguridad, health check y observabilidad | §10.6-5 | **No asignado** | **No definida** |
+
+### 14.5 Acta de entrega (formato reutilizable)
+
+Copiar este bloque al cerrar cualquier proyecto derivado de la plantilla, completar los
+campos vacíos y marcar el checklist con `[x]`. Los campos sin evidencia se dejan como
+`No definido`.
+
+```text
+ACTA DE CIERRE / ENTREGA FINAL
+Proyecto:
+Versión del software:
+Versión del documento de entrega:
+Fecha de cierre:
+Commit / tag de entrega:
+Repositorio remoto:
+Responsable de la entrega:
+Destinatario:
+Entorno de entrega (local / pruebas / producción):
+
+Checklist (§14.3):
+[ ] Dependencias instaladas desde configuración reproducible
+[ ] Arranque verificado con el procedimiento documentado
+[ ] pytest en verde
+[ ] ruff check . y ruff format --check . sin errores
+[ ] .env.example sin secretos versionados
+[ ] README y documentación técnica con evidencia verificable
+[ ] Primer commit registrado y remoto configurado
+[ ] Pendientes críticos/altos cerrados o con responsable y fecha
+
+Resultado: <Aceptada | Condicionada | Rechazada>
+Pendientes condicionantes:
+Observaciones:
+Firma del responsable:
+Firma del receptor:
+```
+
+### 14.6 Regla de cierre
+
+- La entrega se acepta como **Línea base** solo si todos los criterios de 14.3 están
+  `Cumplido` o `No aplica` con justificación.
+- Si permanece algún pendiente de prioridad alta, el resultado es **Condicionada** y el acta
+  debe indicar responsable y fecha para cada uno.
+- Todo cambio posterior al cierre obliga a revisar §6, §7, §8, §9 y §12, y a emitir una nueva
+  versión del documento según la política de actualización (§12.3).
 
 ---
 
